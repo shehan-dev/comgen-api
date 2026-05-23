@@ -1,0 +1,16 @@
+fastapi
+python-multipart
+uvicorn[standard]
+pydantic
+numpy==1.26.4
+transformers==4.43.4
+peft==0.18.1
+accelerate==0.33.0
+datasets==2.19.1
+sentencepiece
+sacrebleu
+nltk
+sentence-transformers
+faiss-cpu
+torch==2.0.1
+protobuf
