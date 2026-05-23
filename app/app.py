@@ -16,6 +16,7 @@ from app.indexing import (
     existing_sources,
     save_raw_document,
 )
+from app.paths import index_path, lora_path, metadata_path
 
 
 # -----------------------------
@@ -64,7 +65,6 @@ index = None
 metadata = None
 
 BASE_MODEL = "Salesforce/codet5-small"
-LORA_PATH = "models/codet5_lora_finetuned"
 
 
 # -----------------------------
@@ -87,7 +87,7 @@ async def load_models() -> None:
 
     model = PeftModel.from_pretrained(
         base_model,
-        LORA_PATH,
+        str(lora_path()),
         is_trainable=False,
     )
     model.eval()
@@ -99,11 +99,10 @@ async def load_models() -> None:
     print("SentenceBERT loaded")
 
     print("Loading FAISS index and metadata...")
-    index_path = "data/accounts_docs.index"
-    metadata_path = "data/metadata.json"
+    print(f"DATA_DIR={index_path().parent}")
 
-    index = faiss.read_index(index_path)
-    with open(metadata_path, "r", encoding="utf-8") as f:
+    index = faiss.read_index(str(index_path()))
+    with open(metadata_path(), "r", encoding="utf-8") as f:
         metadata = json.load(f)
 
     print("FAISS index loaded")

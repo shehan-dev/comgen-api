@@ -1,0 +1,12 @@
+.venv
+.git
+.gitignore
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.ipynb_checkpoints
+*.ipynb
+test_api.py
+.env
+.env.*

@@ -10,13 +10,11 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
+from app.paths import docs_root, index_path, metadata_path
+
 CHUNK_SIZE = 120
 CHUNK_OVERLAP = 30
 MIN_CHUNK_WORDS = 30
-
-DOCS_ROOT = Path("data/enterprise_accounting_docs")
-INDEX_PATH = Path("data/accounts_docs.index")
-METADATA_PATH = Path("data/metadata.json")
 
 
 def clean_markdown(text: str) -> str:
@@ -69,7 +67,7 @@ def existing_sources(metadata: list[dict]) -> set[str]:
 
 
 def save_raw_document(category: str, filename: str, content: str) -> Path:
-    path = DOCS_ROOT / category / filename
+    path = docs_root() / category / filename
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
     return path
@@ -94,8 +92,8 @@ def append_chunks_to_index(
     metadata.extend(new_chunks)
 
     if persist:
-        faiss.write_index(index, str(INDEX_PATH))
-        with open(METADATA_PATH, "w", encoding="utf-8") as f:
+        faiss.write_index(index, str(index_path()))
+        with open(metadata_path(), "w", encoding="utf-8") as f:
             json.dump(metadata, f, indent=2)
 
     return len(new_chunks)
